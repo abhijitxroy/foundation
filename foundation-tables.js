@@ -261,9 +261,11 @@ function mount(table, options = {}) {
   }));
   const columnMap = new Map(columns.map(column => [column.id, column]));
   const ids = columns.map(column => column.id);
-  const defaultState = () => ({order:[...ids],hidden:[],pinned:[],filters:[...ids],widths:{},locked:false,sort:null,size:20});
+  const authoredOrder=table.hasAttribute("data-authored-order");
+  const defaultState = () => ({order:[...ids],hidden:[],pinned:authoredOrder?[ids[0]]:[],filters:[...ids],widths:{},locked:false,sort:null,size:20});
   const key = viewKey(table, columns, options.key);
   let view = readView(key, defaultState);
+  if(authoredOrder)view.sort=null;
   let sourceRows = snapshotRows([...table.tBodies].flatMap(group => [...group.rows]), columns);
   let active = new Map(), draft = new Map(), page = 0, matched = [], query = "", activePanel = "";
   let values = new Map(), defaults = new Map();
@@ -280,6 +282,7 @@ function mount(table, options = {}) {
       <button type="button" data-ft-panel="export" aria-controls="ft-panel-${id}" aria-expanded="false">Export</button>
       <button type="button" data-ft-reset="filters">Reset filters</button>
       <button type="button" data-ft-reset="view">Reset view</button>
+      ${authoredOrder?'<button type="button" data-ft-reset="order" disabled>Restore source order</button>':""}
     </div>`;
   const panel = make("div","ft-panel");
   panel.id = "ft-panel-" + id;
@@ -423,6 +426,8 @@ function mount(table, options = {}) {
     syncPinOffsets();
   }
   function renderHeaders() {
+    const restore=getBy(toolbar,'[data-ft-reset="order"]');
+    if(restore)restore.disabled=!view.sort;
     const shown = visibleColumns();
     cols.replaceChildren(...shown.map(() => make("col")));
     header.innerHTML = shown.map(id => {
@@ -646,6 +651,11 @@ function mount(table, options = {}) {
     }
     if(button.dataset.ftReset==="filters")resetFilters();
     if(button.dataset.ftReset==="view")resetView();
+    if(button.dataset.ftReset==="order"){
+      const previous=view.sort?.id;
+      view.sort=null;page=0;syncView();showNotice("Source order restored.");
+      if(previous)getBy(header,'[data-ft-sort="'+previous+'"]')?.focus();
+    }
   });
   search.addEventListener("input",()=>{query=search.value.trim().toLocaleLowerCase();page=0;renderRows();});
   applied.addEventListener("click",event=>{
