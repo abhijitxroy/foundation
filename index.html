@@ -542,6 +542,36 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
  .search-line:focus-within{outline:2px solid Highlight;outline-offset:2px}
  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:Highlight}
 }
+
+.library-menu#libraryFavoriteMenu{
+ --menu-icon-size:16px;width:min(231px,calc(100vw - 16px));padding:6px;font-size:12px
+}
+.library-menu #libraryExportTitle,.library-menu button{display:flex;align-items:center;gap:6px}
+.library-menu button{font-size:12px;font-weight:550;min-height:29px;padding:5px 7px}
+.library-menu svg{width:var(--menu-icon-size);height:var(--menu-icon-size);flex:none;fill:none;stroke:var(--menu-tone,var(--focus));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.library-menu-item{--menu-tone:#327598}
+.library-menu-item[data-library-action="favorite"]{--menu-tone:#946020}
+[data-theme="dashboard"] .library-menu-item{--menu-tone:#85edf7}
+[data-theme="dashboard"] .library-menu-item[data-library-action="favorite"]{--menu-tone:#ffc187}
+.library-export-group{border-top:1px solid var(--line);margin:5px 2px 1px;padding:6px 0 0}
+.library-export-title{padding:1px 5px 4px;color:var(--muted);font-size:11px;font-weight:650}
+.library-export-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.library-export-options button{border:1px solid var(--line);justify-content:center;gap:3px;padding:3px 4px;white-space:nowrap;background:color-mix(in srgb,var(--menu-tone) 6%,var(--paper))}
+.library-export-options button[data-library-action="md"]{grid-column:span 2;justify-content:flex-start;padding-inline:7px}
+.library-export-options [data-library-action="pdf"]{--menu-tone:#a84358}
+.library-export-options [data-library-action="html"]{--menu-tone:#8b520e}
+.library-export-options [data-library-action="csv"]{--menu-tone:#146540}
+.library-export-options [data-library-action="json"]{--menu-tone:#68499b}
+.library-export-options [data-library-action="md"]{--menu-tone:#126275}
+[data-theme="dashboard"] .library-export-options [data-library-action="pdf"]{--menu-tone:#ffa6b5}
+[data-theme="dashboard"] .library-export-options [data-library-action="html"]{--menu-tone:#ffc187}
+[data-theme="dashboard"] .library-export-options [data-library-action="csv"]{--menu-tone:#74f0a7}
+[data-theme="dashboard"] .library-export-options [data-library-action="json"]{--menu-tone:#d5c6ff}
+[data-theme="dashboard"] .library-export-options [data-library-action="md"]{--menu-tone:#85edf7}
+.library-menu button:hover,.library-menu button:focus-visible{
+ border-color:color-mix(in srgb,var(--menu-tone,var(--focus)) 46%,var(--line));
+ background:color-mix(in srgb,var(--menu-tone,var(--focus)) 11%,var(--paper))
+}
 </style></head><body><button type="button" class="skip-link" id="skipToContent">Skip to content</button><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><a class="nav-item active" data-view="home" id="homeNav" href="#home"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -571,14 +601,15 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 <div class="appearance-import"><button type="button" id="importTheme">Import theme (.json)</button><button type="button" id="themeTemplate">Template</button><input type="file" id="themeFile" accept=".json,application/json" hidden></div>
 <p class="appearance-hint" id="appearanceImportStatus" role="status"></p>
 </dialog></div></div></header><div class="content"><div class="top-search" role="search" aria-label="Foundation"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearch" type="search" aria-label="Search Foundation" aria-controls="searchResults" placeholder="Search Foundation…" autocomplete="off"><button class="icon-control search-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear search" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="search-results" id="searchResults" aria-label="Search results" role="region"></div><span class="sr-only" id="searchStatus" role="status"></span></div><div id="content"></div></div><div class="library-menu" id="libraryFavoriteMenu" popover aria-label="Section actions">
-<button type="button" data-library-action="favorite" id="libraryFavoriteAction"></button>
-<button type="button" data-library-action="copy">Copy with formatting</button>
-<div class="library-menu-divider" aria-hidden="true"></div>
-<button type="button" data-library-action="pdf">Export PDF</button>
-<button type="button" data-library-action="html">Export HTML</button>
-<button type="button" data-library-action="csv">Export CSV</button>
-<button type="button" data-library-action="json">Export JSON</button>
-<button type="button" data-library-action="md">Export Markdown</button>
+<button type="button" class="library-menu-item" data-library-action="favorite" id="libraryFavoriteAction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z"/></svg><span data-library-favorite-label>Add to Favorites</span></button>
+<button type="button" class="library-menu-item" data-library-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy with formatting</span></button>
+<div class="library-export-group" role="group" aria-labelledby="libraryExportTitle"><div class="library-export-title" id="libraryExportTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-4-4 4 4 4-4M5 19h14"/></svg><span>Export section</span></div><div class="library-export-options">
+<button type="button" data-library-action="pdf" aria-label="Export PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8m-8 3h6"/></svg><span>PDF</span></button>
+<button type="button" data-library-action="html" aria-label="Export HTML"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg><span>HTML</span></button>
+<button type="button" data-library-action="csv" aria-label="Export CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 14h18M9 5v14m6-14v14"/></svg><span>CSV</span></button>
+<button type="button" data-library-action="json" aria-label="Export JSON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H8a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h2m4-14h2a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-2"/></svg><span>JSON</span></button>
+<button type="button" data-library-action="md" aria-label="Export Markdown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V7l5 5 5-5v10m5-10v9m-3-3 3 3 3-3"/></svg><span>Markdown</span></button>
+</div></div>
 </div><div class="library-action-status" id="libraryFavoriteStatus" role="status"></div></main></div>
 <script>
 (() => {
@@ -1846,7 +1877,7 @@ function openLibraryFavorites(trigger){
  libraryFavoriteTrigger=trigger;
  libraryFavoriteKey=trigger.dataset.libraryMenu;
  const saved=readPersonal().favorites.includes(libraryFavoriteKey);
- $("libraryFavoriteAction").textContent=saved?"Remove from Favorites":"Add to Favorites";
+ $("libraryFavoriteAction").querySelector("[data-library-favorite-label]").textContent=saved?"Remove from Favorites":"Add to Favorites";
  trigger.setAttribute("aria-expanded","true");
  menu.showPopover();
  const anchor=trigger.getBoundingClientRect(),width=menu.offsetWidth,height=menu.offsetHeight;
