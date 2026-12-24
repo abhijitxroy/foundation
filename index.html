@@ -371,6 +371,61 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .structure-tree .tree-label[data-tone="orange"]{--tree-tone:var(--tree-orange)}
 .structure-tree .tree-label[data-tone="pink"]{--tree-tone:var(--tree-pink)}
 .structure-tree .tree-planned{color:var(--tree-planned);background:var(--tree-planned-bg);border-radius:4px}
+
+.area-view{--area-tone:#126275}
+.area-view[data-area="learning"],.area-view[data-area="games"]{--area-tone:#146540}
+.area-view[data-area="books"],.area-view[data-area="wishlist"]{--area-tone:#8b440e}
+.area-view[data-area="areas-of-interest"],.area-view[data-area="resources"]{--area-tone:#67429a}
+.area-view[data-area="entertainment"]{--area-tone:#8a3e64}
+[data-theme="dashboard"] .area-view{--area-tone:#85edf7}
+[data-theme="dashboard"] .area-view:is([data-area="learning"],[data-area="games"]){--area-tone:#74f0a7}
+[data-theme="dashboard"] .area-view:is([data-area="books"],[data-area="wishlist"]){--area-tone:#ffc187}
+[data-theme="dashboard"] .area-view:is([data-area="areas-of-interest"],[data-area="resources"]){--area-tone:#d5c6ff}
+[data-theme="dashboard"] .area-view[data-area="entertainment"]{--area-tone:#ffaccf}
+.area-header{border:1px solid color-mix(in srgb,var(--area-tone) 32%,var(--line));border-radius:12px;padding:clamp(13px,2.1vw,24px);margin:0 0 20px;background:linear-gradient(125deg,color-mix(in srgb,var(--area-tone) 9%,var(--paper)),var(--paper))}
+.area-header>.back-btn{margin:0 0 13px;padding:5px 9px;color:var(--area-tone)}
+.area-header-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:13px}
+.area-title{display:flex;align-items:center;gap:10px;min-width:0}
+.area-glyph,.topic-glyph{display:inline-grid;place-items:center;flex:none;color:var(--area-tone);background:color-mix(in srgb,currentColor 9%,var(--paper));border:1px solid color-mix(in srgb,currentColor 35%,var(--line));border-radius:8px}
+.area-glyph{width:40px;height:40px}
+.area-glyph svg,.topic-glyph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.area-title h2{font-size:clamp(22px,3vw,30px);margin:0;color:var(--ink);overflow-wrap:anywhere}
+.area-title p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.area-header .area-facts{margin:12px 0 0}
+.area-filter{position:relative;min-width:min(100%,236px)}
+.area-filter svg{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:1.8;pointer-events:none}
+.area-filter .text-filter{width:100%;min-height:38px;padding-left:32px;border-radius:6px;font:inherit;font-size:13px}
+.area-section{margin:0 0 22px}
+.area-section-title{font-size:17px;margin:0 0 9px;color:var(--ink)}
+.area-overview{max-width:none;margin:0 0 22px;padding:clamp(14px,2vw,24px)}
+.area-topics{gap:10px}
+.area-topics .topic-card{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 9px}
+.area-topics .topic-card.hidden{display:none}
+[data-theme="white"] .area-topics .topic-card{border-color:color-mix(in srgb,var(--area-tone) 32%,var(--line));background:color-mix(in srgb,var(--area-tone) 5%,var(--paper))}
+.topic-card-main{display:flex;min-width:0;gap:9px;align-items:center}
+.topic-card-main h3{margin:0;font-size:15px;overflow-wrap:anywhere}
+.topic-glyph{width:32px;height:32px;color:var(--tile-tone,var(--area-tone))}
+.topic-arrow{align-self:center;color:var(--tile-tone,var(--area-tone));font-size:16px}
+.area-topics .topic-card .info-pills{grid-column:1/-1;margin:0}
+.entry-group{margin:0 0 15px}
+.entry-group-title{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:var(--entry-tone);font-size:14px}
+.entry-group-title:before{content:"";inline-size:5px;block-size:13px;border-radius:3px;background:currentColor}
+.entry-group{--entry-tone:var(--area-tone)}
+.entry-group:nth-of-type(4n+2){--entry-tone:#126275}
+.entry-group:nth-of-type(4n+3){--entry-tone:#8b440e}
+.entry-group:nth-of-type(4n){--entry-tone:#67429a}
+[data-theme="dashboard"] .entry-group:nth-of-type(4n+2){--entry-tone:#85edf7}
+[data-theme="dashboard"] .entry-group:nth-of-type(4n+3){--entry-tone:#ffc187}
+[data-theme="dashboard"] .entry-group:nth-of-type(4n){--entry-tone:#d5c6ff}
+.area-view .doc-list{gap:8px}
+.area-view .doc-card{position:relative;padding:10px 37px 10px 12px;border-inline-start:2px solid color-mix(in srgb,var(--entry-tone) 63%,var(--line))}
+.area-view .doc-card h3{font-size:14px;margin:0}
+.area-view .doc-card p{font-size:12px;line-height:1.45;margin:4px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.area-view .doc-card .info-pills{margin:0 0 5px}
+.doc-card-arrow{position:absolute;right:11px;top:10px;color:var(--entry-tone);font-size:15px}
+.area-view .repo-title h3{font-size:15px}
+.area-view .repository-panel{margin-top:0}
+@media(max-width:620px){.area-filter{width:100%}.area-topics{gap:8px}}
 </style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><button class="nav-item active" data-view="home" id="homeNav"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></button><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -438,7 +493,7 @@ function repositoryCards(){
 }
 function guideCards(guides){
  if(!guides.length)return "";
- return `<section class="repository-panel"><div class="section-head"><div><h2>Interactive guides</h2></div></div><div class="grid repository-grid">${guides.map(g=>`<a class="module-card showcase-guide" href="${siteRoot+encodedPath(g.path)}"><div class="repo-title"><span class="repo-icon" aria-hidden="true">${g.icon}</span><h3>${esc(g.title)}</h3></div><div class="info-pills">${pill("HTML guide","green")}${pill(g.area,"violet")}</div></a>`).join("")}</div></section>`;
+ return `<section class="repository-panel guide-section"><div class="section-head"><div><h2>Interactive guides</h2></div></div><div class="grid repository-grid">${guides.map(g=>`<a class="module-card showcase-guide" href="${siteRoot+encodedPath(g.path)}"><div class="repo-title"><span class="repo-icon" aria-hidden="true">${g.icon}</span><h3>${esc(g.title)}</h3></div><div class="info-pills">${pill("HTML guide","green")}${pill(g.area,"violet")}</div></a>`).join("")}</div></section>`;
 }
 function repositoryPanel(){
  return `<section class="repository-panel"><div class="section-head"><div><h2>Repository at a glance</h2><p>Explore the project’s plans, changes and documentation standards.</p></div></div><div class="grid repository-grid">${repositoryCards()}</div></section>`;
@@ -488,10 +543,13 @@ function focusContent(){
 function visibleFilters(input){
  const query=input.value.trim().toLocaleLowerCase();
  let shown=0;
- document.querySelectorAll("#content .doc-card,#content [data-folder-card],#content .showcase-guide").forEach(card=>{
-  const match=card.textContent.toLocaleLowerCase().includes(query);
+ document.querySelectorAll("#content .doc-card,#content .topic-card,#content .showcase-guide").forEach(card=>{
+  const match=(card.textContent+" "+(card.dataset.searchContext||"")).toLocaleLowerCase().includes(query);
   card.classList.toggle("hidden",!match);
   if(match)shown++;
+ });
+ document.querySelectorAll("#content .entry-group,#content .topic-section,#content .entry-section,#content .guide-section").forEach(group=>{
+  group.hidden=!!query&&!group.querySelector(" .doc-card:not(.hidden),.topic-card:not(.hidden),.showcase-guide:not(.hidden)");
  });
  $("moduleEmpty").hidden=!query||shown>0;
 }
@@ -556,13 +614,77 @@ function home(historyEntry=true){
  ${area.id==="wishlist"?pill("Learning plans","orange"):""}</div></a>`).join("")}</div></section>
  ${repositoryPanel()}${guideCards(repo.guides)}`;
 }
-function listView(section,folder='',historyEntry=true){rememberRoute(folder?'topic':'area',folder||section,historyEntry);currentSection=section;currentFolder=folder;currentDoc=null;let s=sections.find(x=>x.id===section);let arr=docs.filter(d=>d.section===section&&(!folder||d.folder===folder));let intro=intros[folder||section];let label=folder==="resources/repository"?"Repository documents":folder?prettyName(folder):s?.title||'Explore';$('breadcrumb').textContent='Foundation / '+(s?.title||'')+(folder?' / '+label:'');setActive();let subfolders=[...folderPaths].filter(f=>f.startsWith((folder||section)+'/')&&f.split('/').length===(folder||section).split('/').length+1).sort();$('content').innerHTML=`<button class="back-btn" id="backBtn">← ${folder?"Parent topic":"All areas"}</button><div class="section-head"><div><h2>${esc(label)}</h2><p>${esc(folder?"":areaText[section])}</p></div><div class="toolbar"><input class="text-filter" id="moduleFilter" type="search" aria-label="Filter this area" placeholder="Filter topics and entries…"></div></div>${areaFacts(section,folder)}${section==='wishlist'&&!folder?wishlistEntries():''}${section==='books'&&!folder?'<p><a class="back-btn books-resource" href="https://abhijitxroy.github.io/books/">Open the Books Library ↗</a></p>':''}${intro?`<article class="reader" style="max-width:none;margin:0 0 18px;padding:22px 26px"><div class="reader-body">${markdown(intro.content,{path:intro.path})}</div></article>`:''}${subfolders.length?`<div class="grid" style="margin-bottom:18px">${subfolders.map(f=>`<a class="module-card" data-folder-card="${esc(f)}" href="${routeFor('topic',f)}"><div class="eyebrow">Topic</div><h3>${esc(f==="resources/repository"?"Repository documents":prettyName(f))}</h3>${topicPills(f)}</a>`).join('')}</div>`:''}<div class="doc-list" id="docList">${arr.map(docCard).join('')}</div>${guideCards(repo.guides.filter(g=>g.folder===(folder||section)||(!folder&&g.folder.startsWith(section+"/"))))}${arr.length||intro||subfolders.length||repo.guides.some(g=>g.folder===folder)?'':'<div class="empty">This topic is planned. <a class="info-pill" data-tone="orange" href="${folderLink(folder||section)}">Browse its files on GitHub ↗</a></div>'}<div class="empty" id="moduleEmpty" role="status" hidden>No matching topics or entries in this area.</div>`;
- $('backBtn').onclick=()=>{
-  if(!folder){home();focusContent();return;}
-  const parent=folder.split('/').slice(0,-1).join('/');
-  listView(section,parent===section?'':parent);focusContent();
+const topicShapes={
+ communication:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.1-3.4A7.5 7.5 0 1 1 20 11.5Zm-11-1h7m-7 4h5"/>',
+ finance:'<path d="M4 18h16M6 15l4-4 3 3 5-6m-4 0h4v4"/>',
+ methodology:'<rect x="6" y="4" width="13" height="16" rx="2"/><path d="M9 9h7m-7 4h7m-7 4h5"/>',
+ photography:'<path d="M8 6h8l2 3h3v11H3V9h3Z"/><circle cx="12" cy="14" r="3"/>',
+ prompt:'<path d="m8 6-5 6 5 6m8-12 5 6-5 6m-3-14-2 16"/>',
+ science:'<path d="M9 3h6m-4 0v7l-6 9a1 1 0 0 0 1 2h12a1 1 0 0 0 1-2l-6-9V3M8 16h8"/>'
+};
+const topicAliases={"learning/prompt":"Prompt Engineering","resources/repository":"Repository documents"};
+function topicName(path){
+ return topicAliases[path]||prettyName(path.split("/").pop().replace(/^\d+[-_]+/,""));
+}
+function areaIcon(shape){
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>';
+}
+function folderShape(path){
+ const key=path.split("/").pop().replace(/^\d+[-_]+/,"").toLowerCase();
+ return topicShapes[key]||sidebarShapes.resources;
+}
+function topicCard(path){
+ const title=topicName(path);
+ return `<a class="module-card topic-card" data-folder-card="${esc(path)}" href="${routeFor("topic",path)}">
+ <div class="topic-card-main"><span class="topic-glyph">${areaIcon(folderShape(path))}</span><h3>${esc(title)}</h3></div>
+ <span class="topic-arrow" aria-hidden="true">›</span>${topicPills(path)}</a>`;
+}
+function sectionEntries(items,base){
+ if(!items.length)return "";
+ const groups=new Map();
+ for(const entry of items){
+  const relative=entry.folder.startsWith(base+"/")?entry.folder.slice(base.length+1):"";
+  const name=relative?topicName(base+"/"+relative.split("/")[0]):"";
+  if(!groups.has(name))groups.set(name,[]);
+  groups.get(name).push(entry);
+ }
+ return `<section class="area-section entry-section" aria-labelledby="areaEntries"><h3 class="area-section-title" id="areaEntries">Entries</h3>${[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([name,entries])=>
+  `<div class="entry-group">${name?`<h4 class="entry-group-title">${esc(name)}</h4>`:""}<div class="doc-list">${entries.map(entry=>docCard(entry,name)).join("")}</div></div>`).join("")}</section>`;
+}
+function listView(section,folder="",historyEntry=true){
+ const area=sections.find(item=>item.id===section);
+ if(!area){home(historyEntry);return;}
+ const path=folder||section;
+ const label=folder?topicName(folder):area.title;
+ rememberRoute(folder?"topic":"area",path,historyEntry);
+ currentSection=section;currentFolder=folder;currentDoc=null;
+ $("breadcrumb").textContent="Foundation / "+area.title+(folder?" / "+label:"");
+ setActive();
+ const entries=docs.filter(d=>d.section===section&&(!folder||d.folder===folder));
+ const intro=intros[path];
+ const depth=path.split("/").length;
+ const topics=[...folderPaths].filter(f=>f.startsWith(path+"/")&&f.split("/").length===depth+1).sort();
+ const guides=repo.guides.filter(g=>g.folder===path||(!folder&&g.folder.startsWith(section+"/")));
+ const filterIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';
+ $("content").innerHTML=`<div class="area-view" data-area="${esc(section)}">
+ <header class="area-header"><button type="button" class="back-btn" id="backBtn">← ${folder?"Parent topic":"All areas"}</button>
+ <div class="area-header-main"><div class="area-title"><span class="area-glyph">${areaIcon(folder?folderShape(folder):sidebarShapes[section])}</span>
+ <div><h2>${esc(label)}</h2>${folder?"":`<p>${esc(areaText[section])}</p>`}</div></div>
+ <div class="area-filter">${filterIcon}<input class="text-filter" id="moduleFilter" type="search" aria-label="Filter topics and entries" placeholder="Filter topics and entries…"></div></div>
+ ${areaFacts(section,folder)}</header>
+ ${section==="wishlist"&&!folder?wishlistEntries():""}
+ ${section==="books"&&!folder?'<p><a class="info-pill books-resource" data-tone="violet" href="https://abhijitxroy.github.io/books/">Open the Books Library ↗</a></p>':""}
+ ${topics.length?`<section class="area-section topic-section" aria-labelledby="areaTopics"><h3 class="area-section-title" id="areaTopics">Topics</h3><div class="grid area-topics">${topics.map(topicCard).join("")}</div></section>`:""}
+ ${intro?`<article class="reader area-overview"><div class="reader-body">${markdown(intro.content,{path:intro.path})}</div></article>`:""}
+ ${guideCards(guides)}${sectionEntries(entries,path)}
+ ${entries.length||intro||topics.length||guides.length?"":`<div class="empty">This topic is planned. <a class="info-pill" data-tone="orange" href="${folderLink(path)}">Browse its files on GitHub ↗</a></div>`}
+ <div class="empty" id="moduleEmpty" role="status" hidden>No matching topics or entries in this area.</div></div>`;
+ $("backBtn").onclick=()=>{
+  if(!folder)home();
+  else{const parent=folder.split("/").slice(0,-1).join("/");listView(section,parent===section?"":parent);}
+  focusContent();
  };
- $('moduleFilter').oninput=event=>visibleFilters(event.currentTarget);
+ $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget);
  enhanceTables();
 }
 function wishlistEntries(){
@@ -585,8 +707,21 @@ function areaFacts(section,folder){
  if(folder&&path!=="resources/repository"&&!entriesIn(path)&&!intros[path]&&!repo.guides.some(g=>g.folder===path||g.folder.startsWith(path+"/")))return "";
  return `<div class="info-pills area-facts">${pill(countLabel(entriesIn(path),"readable entry","readable entries"),"green")}${!folder&&plannedCount?pill(countLabel(plannedCount,"planned file","planned files"),"orange"):""}<a class="info-pill" data-tone="violet" href="${browse}">Browse GitHub ↗</a></div>`;
 }
-function docCard(d){return `<a class="doc-card" data-doc="${d.id}" href="${routeFor('entry',d.path)}"><div class="info-pills">${pill(d.kind||d.sectionTitle,kindColors[d.kind]||"cyan")}</div><h3>${esc(d.title)}</h3><p>${esc(shortText(d.content).slice(0,180))}</p><small>Read more →</small></a>`;}
-
+function entryExcerpt(content){
+ const paragraphs=content.replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm,"")
+  .split(/\r?\n/).map(line=>line.trim()).filter(line=>line&&!/^(?:#{1,6}\s|\||[-*_]{3,}|<|!\[)/.test(line));
+ const clean=paragraphs.map(line=>line.replace(/!?\[([^\]]+)\]\([^)]+\)/g,"$1")
+  .replace(/https?:\/\/[^\s)>]+/g,"").replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/,"")
+  .replace(/[*_`~]/g,"").replace(/\s+/g," ").trim()).filter(Boolean);
+ const first=clean.find(line=>line.length>=38)||clean[0]||"";
+ return first.length<=145?first:first.slice(0,146).replace(/\s+\S*$/,"").trimEnd()+"…";
+}
+function docCard(d,context=""){
+ const summary=entryExcerpt(d.content);
+ return `<a class="doc-card" data-doc="${d.id}" data-search-context="${esc(context)}" href="${routeFor("entry",d.path)}">
+ ${d.kind?`<div class="info-pills">${pill(d.kind,kindColors[d.kind]||"cyan")}</div>`:""}
+ <h3>${esc(d.title)}</h3>${summary?`<p>${esc(summary)}</p>`:""}<span class="doc-card-arrow" aria-hidden="true">→</span></a>`;
+}
 
 function inline(s,doc){return linkMarkup(s,doc);}
 function resolvePath(from,to){if(/^(https?:|mailto:|#|data:)/i.test(to))return to;if(to.startsWith('/'))return to.replace(/^\/+/, '');let stack=from.split('/');stack.pop();for(let part of to.split('/')){if(part==='..')stack.pop();else if(part!=='.')stack.push(part);}return stack.join('/');}
