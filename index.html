@@ -343,14 +343,14 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .sidebar .sidebar-icon,.settings-panel svg{width:var(--navigation-icon-size);height:var(--navigation-icon-size);flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sidebar .sidebar-icon{color:var(--sidebar-icon-color,#7ad9ff)}
 .sidebar [data-view="home"]{--sidebar-icon-color:#7ad9ff}
-.sidebar [data-section="tech"]{--sidebar-icon-color:#81edfa}
-.sidebar [data-section="learning"]{--sidebar-icon-color:#78ed9f}
-.sidebar [data-section="books"]{--sidebar-icon-color:#ffca83}
-.sidebar [data-section="areas-of-interest"]{--sidebar-icon-color:#cdbaff}
-.sidebar [data-section="entertainment"]{--sidebar-icon-color:#ffaacc}
-.sidebar [data-section="games"]{--sidebar-icon-color:#71e7cd}
-.sidebar [data-section="wishlist"]{--sidebar-icon-color:#ffe08b}
-.sidebar [data-section="resources"]{--sidebar-icon-color:#9cbaff}
+.sidebar [data-library-area="tech"]{--sidebar-icon-color:#81edfa}
+.sidebar [data-library-area="learning"]{--sidebar-icon-color:#78ed9f}
+.sidebar [data-library-area="books"]{--sidebar-icon-color:#ffca83}
+.sidebar [data-library-area="areas-of-interest"]{--sidebar-icon-color:#cdbaff}
+.sidebar [data-library-area="entertainment"]{--sidebar-icon-color:#ffaacc}
+.sidebar [data-library-area="games"]{--sidebar-icon-color:#71e7cd}
+.sidebar [data-library-area="wishlist"]{--sidebar-icon-color:#ffe08b}
+.sidebar [data-library-area="resources"]{--sidebar-icon-color:#9cbaff}
 
 .reader-body pre.structure-tree{
  --tree-line:#59718d;--tree-root:#204769;--tree-planned:#78420e;--tree-planned-bg:#ffefd5;
@@ -386,9 +386,9 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .area-header>.back-btn{margin:0 0 13px;padding:5px 9px;color:var(--area-tone)}
 .area-header-main{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:13px}
 .area-title{display:flex;align-items:center;gap:10px;min-width:0}
-.area-glyph,.topic-glyph{display:inline-grid;place-items:center;flex:none;color:var(--area-tone);background:color-mix(in srgb,currentColor 9%,var(--paper));border:1px solid color-mix(in srgb,currentColor 35%,var(--line));border-radius:8px}
+.area-glyph{display:inline-grid;place-items:center;flex:none;color:var(--area-tone);background:color-mix(in srgb,currentColor 9%,var(--paper));border:1px solid color-mix(in srgb,currentColor 35%,var(--line));border-radius:8px}
 .area-glyph{width:40px;height:40px}
-.area-glyph svg,.topic-glyph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.area-glyph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .area-title h2{font-size:clamp(22px,3vw,30px);margin:0;color:var(--ink);overflow-wrap:anywhere}
 .area-title p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .area-header .area-facts{margin:12px 0 0}
@@ -398,15 +398,6 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .area-section{margin:0 0 22px}
 .area-section-title{font-size:17px;margin:0 0 9px;color:var(--ink)}
 .area-overview{max-width:none;margin:0 0 22px;padding:clamp(14px,2vw,24px)}
-.area-topics{gap:10px}
-.area-topics .topic-card{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 9px}
-.area-topics .topic-card.hidden{display:none}
-[data-theme="white"] .area-topics .topic-card{border-color:color-mix(in srgb,var(--area-tone) 32%,var(--line));background:color-mix(in srgb,var(--area-tone) 5%,var(--paper))}
-.topic-card-main{display:flex;min-width:0;gap:9px;align-items:center}
-.topic-card-main h3{margin:0;font-size:15px;overflow-wrap:anywhere}
-.topic-glyph{width:32px;height:32px;color:var(--tile-tone,var(--area-tone))}
-.topic-arrow{align-self:center;color:var(--tile-tone,var(--area-tone));font-size:16px}
-.area-topics .topic-card .info-pills{grid-column:1/-1;margin:0}
 .entry-group{margin:0 0 15px}
 .entry-group-title{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:var(--entry-tone);font-size:14px}
 .entry-group-title:before{content:"";inline-size:5px;block-size:13px;border-radius:3px;background:currentColor}
@@ -425,12 +416,36 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .doc-card-arrow{position:absolute;right:11px;top:10px;color:var(--entry-tone);font-size:15px}
 .area-view .repo-title h3{font-size:15px}
 .area-view .repository-panel{margin-top:0}
-@media(max-width:620px){.area-filter{width:100%}.area-topics{gap:8px}}
+@media(max-width:620px){.area-filter{width:100%}}
 
 .sidebar a.nav-item,.area-header a.back-btn,#content>a.back-btn,.search-results a.search-hit{text-decoration:none}
 .area-header a.back-btn,#content>a.back-btn{display:inline-flex;align-items:center}
 .search-results a.search-hit{box-sizing:border-box}
 .skip-link{border:0;cursor:pointer;font:inherit}
+
+
+.library-roots,.library-branches{list-style:none;padding:0;margin:0}
+.library-root-row{display:flex;align-items:center}
+.library-root-row .nav-item{flex:1;min-width:0}
+.library-root-row:hover,.library-root-row:focus-within,.library-child-row:hover,.library-child-row:focus-within{background:color-mix(in srgb,var(--nav2) 78%,transparent)}
+.library-root-row .nav-item:hover{background:transparent}
+.library-root-row:has(.nav-item.active){background:var(--nav3)}
+.library-root-row .nav-item.active{background:transparent}
+.library-branches{margin-inline-start:25px;padding-inline-start:9px;border-inline-start:1px solid color-mix(in srgb,var(--sidebar-icon-color,#7ad9ff) 33%,transparent)}
+.library-branches .library-branches{margin-inline-start:10px;padding-inline-start:7px}
+.library-child-row{display:flex;min-width:0;align-items:center;gap:3px;padding-inline:1px 8px}
+.library-topic{min-width:0;flex:1;overflow-wrap:anywhere;padding:6px 3px;color:#dbe6f5;font-size:12px;text-decoration:none}
+.library-topic:hover{text-decoration:underline}
+.library-topic[aria-current="page"],.library-topic[aria-current="location"]{color:var(--sidebar-icon-color,#7ad9ff);font-weight:700}
+.library-child-row:has([aria-current]){background:color-mix(in srgb,var(--nav3) 70%,transparent)}
+.library-caret,.library-caret-space{display:inline-grid;place-items:center;width:25px;height:29px;flex:none}
+.library-root-row .library-caret{margin-inline-end:9px}
+.library-caret{padding:0;border:0;background:transparent;color:var(--sidebar-icon-color,#7ad9ff);cursor:pointer}
+.library-caret svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.library-caret[aria-expanded="true"] svg{transform:rotate(90deg)}
+.topic-matches{margin:0 0 16px}
+.topic-matches[hidden]{display:none}
+.topic-matches h3{margin:0 0 7px;font-size:14px;color:var(--ink)}
 </style></head><body><button type="button" class="skip-link" id="skipToContent">Skip to content</button><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><a class="nav-item active" data-view="home" id="homeNav" href="#home"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -541,16 +556,16 @@ function dismissResults(clear=false){
  if(clear){$("globalSearch").value="";searchState.query="";}
  $("clearSearch").disabled=!$("globalSearch").value;
 }
-function visibleFilters(input){
+function visibleFilters(input,topicFilter){
  const query=input.value.trim().toLocaleLowerCase();
- let shown=0;
- document.querySelectorAll("#content .doc-card,#content .topic-card,#content .showcase-guide").forEach(card=>{
+ let shown=topicFilter?.(query)||0;
+ document.querySelectorAll("#content .doc-card,#content .showcase-guide").forEach(card=>{
   const match=(card.textContent+" "+(card.dataset.searchContext||"")).toLocaleLowerCase().includes(query);
   card.classList.toggle("hidden",!match);
   if(match)shown++;
  });
- document.querySelectorAll("#content .entry-group,#content .topic-section,#content .entry-section,#content .guide-section").forEach(group=>{
-  group.hidden=!!query&&!group.querySelector(" .doc-card:not(.hidden),.topic-card:not(.hidden),.showcase-guide:not(.hidden)");
+ document.querySelectorAll("#content .entry-group,#content .entry-section,#content .guide-section").forEach(group=>{
+  group.hidden=!!query&&!group.querySelector(" .doc-card:not(.hidden),.showcase-guide:not(.hidden)");
  });
  $("moduleEmpty").hidden=!query||shown>0;
 }
@@ -592,9 +607,19 @@ function prettyName(s){return String(s||'').split('/').pop().replace(/[-_]+/g,' 
 function shortText(s){return s.replace(/```[\s\S]*?```/g,' ').replace(/[#>*_`|\[\]()!-]/g,' ').replace(/\s+/g,' ').trim();}
 const sidebarShapes={"tech":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3\"/>","learning":"<path d=\"m2 9 10-5 10 5-10 5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6\"/>","books":"<path d=\"M3 5c3-1 6-.5 9 2 3-2.5 6-3 9-2v14c-3-1-6-.5-9 2-3-2.5-6-3-9-2Zm9 2v14M6 9c1.2 0 2.2.3 3.2.9m5.6 0c1-.6 2-.9 3.2-.9\"/>","areas-of-interest":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3Z\"/>","entertainment":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4\"/>","games":"<path d=\"M7 7h10c2 0 3.2 1.2 3.7 3.1l1.1 4.7c.7 3-2.1 4.5-4.1 2.7l-2.1-1.9H8.4l-2.1 1.9c-2 1.8-4.8.3-4.1-2.7l1.1-4.7C3.8 8.2 5 7 7 7Zm1 2.5v4m-2-2h4m5 1h.01m3-2h.01\"/>","wishlist":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z\"/>","resources":"<path d=\"M3 7V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1M3 7v11a2 2 0 0 0 2 2h13a2 2 0 0 0 1.9-1.5l1.8-7A2 2 0 0 0 19.8 9H7l-4 5\"/>"};
 function renderNav(){
- $("mainNav").innerHTML=sections.map(area=>`<a class="nav-item" data-section="${esc(area.id)}" href="${routeFor("area",area.id)}"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${sidebarShapes[area.id]||""}</svg><span>${esc(area.title)}</span></a>`).join("");
+ const nav=$("mainNav");
+ nav.addEventListener("click",event=>{
+  const toggle=event.target.closest("button[data-library-toggle]");
+  if(!toggle)return;
+  const path=toggle.dataset.libraryToggle;
+  if(libraryExpanded.has(path))libraryExpanded.delete(path);
+  else libraryExpanded.add(path);
+  drawLibrary();
+  [...nav.querySelectorAll("[data-library-toggle]")].find(button=>button.dataset.libraryToggle===path)?.focus({preventScroll:true});
+ });
+ drawLibrary();
 }
-function setActive(){document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='home'&&!currentSection&&!currentDoc||b.dataset.section===currentSection&&!currentFolder&&!currentDoc));document.querySelectorAll('.folder-item').forEach(b=>b.classList.toggle('active',b.dataset.folder===currentFolder&&!currentDoc));}
+function setActive(){syncLibrary();document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='home'&&!currentSection&&!currentDoc||b.dataset.section===currentSection&&!currentFolder&&!currentDoc));document.querySelectorAll('.folder-item').forEach(b=>b.classList.toggle('active',b.dataset.folder===currentFolder&&!currentDoc));}
 function home(historyEntry=true){
  rememberRoute("", "", historyEntry);
  currentSection="";currentFolder="";currentDoc=null;
@@ -634,11 +659,60 @@ function folderShape(path){
  const key=path.split("/").pop().replace(/^\d+[-_]+/,"").toLowerCase();
  return topicShapes[key]||sidebarShapes.resources;
 }
-function topicCard(path){
- const title=topicName(path);
- return `<a class="module-card topic-card" data-folder-card="${esc(path)}" href="${routeFor("topic",path)}">
- <div class="topic-card-main"><span class="topic-glyph">${areaIcon(folderShape(path))}</span><h3>${esc(title)}</h3></div>
- <span class="topic-arrow" aria-hidden="true">›</span>${topicPills(path)}</a>`;
+const topicChildren=new Map();
+for(const path of [...folderPaths].sort()){
+ const parent=path.slice(0,path.lastIndexOf("/"));
+ if(!parent)continue;
+ if(!topicChildren.has(parent))topicChildren.set(parent,[]);
+ topicChildren.get(parent).push(path);
+}
+const libraryExpanded=new Set();
+let lastLibraryPath="";
+function syncLibrary(){
+ const path=currentFolder||currentSection;
+ if(path!==lastLibraryPath){
+  lastLibraryPath=path;
+  for(let branch=path;branch;branch=branch.includes("/")?branch.slice(0,branch.lastIndexOf("/")):""){
+   if(topicChildren.has(branch))libraryExpanded.add(branch);
+  }
+ }
+ drawLibrary();
+}
+function libraryCaret(path,label){
+ if(!topicChildren.has(path))return '<span class="library-caret-space" aria-hidden="true"></span>';
+ const open=libraryExpanded.has(path);
+ return `<button type="button" class="library-caret" data-library-toggle="${esc(path)}" aria-expanded="${open}" aria-label="${open?"Collapse":"Expand"} ${esc(label)}">${areaIcon('<path d="m9 5 7 7-7 7"/>')}</button>`;
+}
+function libraryBranchList(path){
+ if(!libraryExpanded.has(path))return "";
+ const children=topicChildren.get(path)||[];
+ if(!children.length)return "";
+ return `<ul class="library-branches">${children.map(child=>{
+  const name=topicName(child),location=child===currentFolder?(currentDoc?"location":"page"):"";
+  return `<li><div class="library-child-row">${libraryCaret(child,name)}<a class="library-topic" href="${routeFor("topic",child)}"${location?' aria-current="'+location+'"':""}>${esc(name)}</a></div>${libraryBranchList(child)}</li>`;
+ }).join("")}</ul>`;
+}
+function drawLibrary(){
+ const nav=$("mainNav");
+ nav.innerHTML=`<ul class="library-roots">${sections.map(area=>{
+  const active=area.id===currentSection&&!currentFolder&&!currentDoc;
+  return `<li data-library-area="${esc(area.id)}"><div class="library-root-row">
+  <a class="nav-item${active?" active":""}" data-section="${esc(area.id)}" href="${routeFor("area",area.id)}"${active?' aria-current="page"':""}><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${sidebarShapes[area.id]||""}</svg><span>${esc(area.title)}</span></a>
+  ${libraryCaret(area.id,area.title)}</div>${libraryBranchList(area.id)}</li>`;
+ }).join("")}</ul>`;
+}
+function filterAreaTopics(path,query){
+ const panel=$("moduleTopicMatches");
+ const matches=query?[...folderPaths].filter(folder=>folder.startsWith(path+"/")&&topicName(folder).toLocaleLowerCase().includes(query)):[];
+ const baseDepth=path.split("/").length;
+ function resultTitle(folder){
+  const parts=folder.split("/");
+  return parts.slice(baseDepth).map((_,index)=>topicName(parts.slice(0,baseDepth+index+1).join("/"))).join(" / ");
+ }
+ panel.hidden=!matches.length;
+ panel.innerHTML=matches.length?`<h3>Matching topics</h3><div class="info-pills">${matches.map(folder=>
+  `<a class="info-pill" href="${routeFor("topic",folder)}">${esc(resultTitle(folder))}</a>`).join("")}</div>`:"";
+ return matches.length;
 }
 function sectionEntries(items,base){
  if(!items.length)return "";
@@ -668,8 +742,7 @@ function listView(section,folder="",historyEntry=true){
  setActive();
  const entries=docs.filter(d=>d.section===section&&(!folder||d.folder===folder));
  const intro=intros[path];
- const depth=path.split("/").length;
- const topics=[...folderPaths].filter(f=>f.startsWith(path+"/")&&f.split("/").length===depth+1).sort();
+ const topics=topicChildren.get(path)||[];
  const guides=repo.guides.filter(g=>g.folder===path||(!folder&&g.folder.startsWith(section+"/")));
  const filterIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';
  $("content").innerHTML=`<div class="area-view" data-area="${esc(section)}">
@@ -680,12 +753,12 @@ function listView(section,folder="",historyEntry=true){
  ${areaFacts(section,folder)}</header>
  ${section==="wishlist"&&!folder?wishlistEntries():""}
  ${section==="books"&&!folder?'<p><a class="info-pill books-resource" data-tone="violet" href="https://abhijitxroy.github.io/books/">Open the Books Library ↗</a></p>':""}
- ${topics.length?`<section class="area-section topic-section" aria-labelledby="areaTopics"><h3 class="area-section-title" id="areaTopics">Topics</h3><div class="grid area-topics">${topics.map(topicCard).join("")}</div></section>`:""}
+ <section class="topic-matches" id="moduleTopicMatches" aria-label="Matching topics" hidden></section>
  ${intro?`<article class="reader area-overview"><div class="reader-body">${markdown(intro.content,{path:intro.path})}</div></article>`:""}
  ${guideCards(guides)}${sectionEntries(entries,path)}
  ${entries.length||intro||topics.length||guides.length?"":`<div class="empty">This topic is planned. <a class="info-pill" data-tone="orange" href="${folderLink(path)}">Browse its files on GitHub ↗</a></div>`}
  <div class="empty" id="moduleEmpty" role="status" hidden>No matching topics or entries in this area.</div></div>`;
- $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget);
+ $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget,query=>filterAreaTopics(path,query));
  enhanceTables();
 }
 function wishlistEntries(){
@@ -1271,7 +1344,7 @@ document.addEventListener("click",event=>{
  const favorite=event.target.closest("#favoriteButton");
  if(favorite&&currentDoc){changeFavorite(currentDoc.path,favorite);return;}
  if(!event.composedPath().some(node=>node instanceof Element&&node.matches(".top-search")))dismissResults();
- if(event.target.closest(".sidebar a.nav-item")&&primaryClick(event))toggleNav(false);
+ if(event.target.closest(".sidebar a")&&primaryClick(event))toggleNav(false);
 });
 
 
