@@ -586,6 +586,15 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 .foundation-reset-strip button:hover,.foundation-reset-strip button:focus-visible{border-color:color-mix(in srgb,currentColor 35%,transparent);background-color:color-mix(in srgb,currentColor 7%,transparent)}
 .site-controls .quick-guide-trigger{color:#92641a;border-color:color-mix(in srgb,currentColor 40%,var(--line));background:color-mix(in srgb,currentColor 13%,var(--field))}
 [data-theme=dashboard] .site-controls .quick-guide-trigger{color:#ffcf68}
+.book-tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin:12px 0 22px;align-items:start}
+.book-tree section{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.reader-body .book-tree h3{margin:0 0 9px;font-size:15px}
+.reader-body .book-tree ul{margin:0;padding-inline-start:15px;border-inline-start:1px solid var(--line);list-style:none}
+.reader-body .book-tree li{position:relative;margin:0;padding:4px 0;overflow-wrap:anywhere}
+.book-tree li::before{content:"";position:absolute;inset-inline-start:-15px;inset-block-start:1em;width:9px;border-block-start:1px solid var(--line)}
+.book-tree-note{color:var(--muted);font-size:.9em}
+.book-pdf-mark{display:inline-flex;align-items:center;margin-inline-start:.35em;vertical-align:middle}
+.book-pdf-mark svg{width:14px;height:14px}
 .foundation-guide[hidden]{display:none}
 .foundation-guide{
  position:fixed;inset:56px 16px auto auto;z-index:1040;width:min(428px,calc(100vw - 24px));max-height:calc(100dvh - 70px);overflow:auto;
@@ -1217,7 +1226,7 @@ function mount(table, options = {}) {
   function syncFacetCounts(){
     for(const details of filters.querySelectorAll("[data-ft-facet]")){
       const column=columnMap.get(details.dataset.ftFacet), count=draft.get(column.id)?.size||0;
-      const defaults={book:"All books",author:"All authors",difficulty:"All levels",theme:"All themes",status:"All statuses",notes:"Any notes","#":"Any number"};
+      const defaults={book:"All books",author:"All authors",collection:"All collections",difficulty:"All levels",theme:"All themes",status:"All statuses",notes:"Any notes","#":"Any number"};
       getBy(details,"[data-ft-facet-count]").textContent=count?count+" selected":defaults[column.label.toLowerCase()]||"All values";
     }
   }
@@ -1858,6 +1867,33 @@ function listView(section,folder="",historyEntry=true){
  $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget,query=>filterAreaTopics(path,query));
  enhanceTables();
 }
+const booksLibraryPdfPaths={
+ "Atomic Habits": "growth/Atomic Habits.pdf",
+ "Deep Work": "growth/Deep Work.pdf",
+ "How to Win Friends and Influence People": "growth/How To Win Friends And Influence People.pdf",
+ "The Magic of Thinking Big": "growth/The Magic Of Thinking Big.pdf",
+ "Rich Dad Poor Dad": "finance/Rich Dad Poor Dad.pdf",
+ "The Psychology of Money": "finance/The Psychology of Money.pdf",
+ "One Up on Wall Street": "finance/One Up On Wall Street.pdf",
+ "The Little Book of Common Sense Investing": "finance/The Little Book Of Common Sense Investing.pdf",
+ "The Intelligent Investor": "finance/The Intelligent Investor.pdf",
+ "The Dhandho Investor": "finance/The Dhandho Investor.pdf",
+ "The Most Important Thing": "finance/The Most Important Thing.pdf",
+ "The 4-Hour Workweek": "finance/The 4 Hour Workweek.pdf",
+ "The Courage to Be Disliked": "mind/The Courage To Be Disliked.pdf",
+ "The Subtle Art of Not Giving a F*ck": "mind/The Subtle Art Of Not Giving A F_ck.pdf",
+ "The Education of a Value Investor": "life/The Education of a Value Investor.pdf"
+};
+const booksFromOutline={
+ "books/finance":["The Little Book That Beats the Market","How I Made $2,000,000 in the Stock Market"]
+};
+function bookTitleMarkup(title){
+ const path=Object.hasOwn(booksLibraryPdfPaths,title)?booksLibraryPdfPaths[title]:"";
+ if(!path)return esc(title);
+ const url="https://abhijitxroy.github.io/books/"+path.split("/").map(encodeURIComponent).join("/");
+ return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(title+" (PDF, opens in a new tab)")+'">'+esc(title)+
+  '<span class="book-pdf-mark"><svg class="ft-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8"/></svg></span></a>';
+}
 function booksOverview(overview,topics){
  const page=document.createElement("template");
  page.innerHTML=overview;
@@ -1867,7 +1903,7 @@ function booksOverview(overview,topics){
  if(!summary)return overview;
  const details=["Author","Difficulty","Theme","Status","Notes"];
  const group=document.createElement("template");
- const rows=[];
+ const rows=[],branches=[];
  for(const topic of topics){
   const intro=intros[topic];
   if(!intro)continue;
@@ -1889,19 +1925,43 @@ function booksOverview(overview,topics){
     books.set(key,book);
    }
   }
+  for(const title of booksFromOutline[topic]||[]){
+   const key=title.toLocaleLowerCase();
+   if(!books.has(key))books.set(key,{title,details:new Map()});
+  }
   const link='<a href="'+routeFor("topic",topic)+'">'+esc(topicName(topic))+'</a>';
-  for(const book of books.values())rows.push({...book,collection:link});
+  const leaves=[];
+  for(const book of books.values()){
+   const titleLink=bookTitleMarkup(book.title);
+   rows.push({...book,titleLink,collection:link});
+   leaves.push("<li>"+titleLink+"</li>");
+  }
+  if(leaves.length)branches.push("<section><h3>"+link+"</h3><ul>"+leaves.join("")+"</ul></section>");
  }
  if(!rows.length)return overview;
  const detailColumns=details.filter(label=>label!=="Status"||rows.some(({details})=>
   details.has(label)&&details.get(label)!=='⬜'));
  const titles=["Collection","Book",...detailColumns];
- const tableRows=rows.map(({title,collection,details})=>{
-  const cells=[collection,esc(title),...detailColumns.map(label=>details.get(label)||"")];
+ const tableRows=rows.map(({titleLink,collection,details})=>{
+  const cells=[collection,titleLink,...detailColumns.map(label=>details.get(label)||"")];
   return "<tr>"+cells.map(cell=>"<td>"+cell+"</td>").join("")+"</tr>";
  });
  const first=page.content.firstElementChild;
  if(first?.tagName==="H1"&&first.textContent.trim()==="Books")first.remove();
+ const outline=page.content.querySelector(".structure-tree");
+ if(outline?.previousElementSibling?.textContent.trim()==="Structure"){
+  outline.previousElementSibling.textContent="Books by collection";
+  const tree=document.createElement("template");
+  tree.innerHTML='<p class="book-tree-note">Linked titles open a PDF in a new tab.</p><div class="book-tree">'+branches.join("")+"</div>";
+  outline.replaceWith(tree.content);
+ }
+ const templateName=[...page.content.querySelectorAll("code")].find(code=>code.textContent==="book-note-template.md");
+ if(templateName&&byPath.has("books/book-note-template.md")){
+  const templateLink=document.createElement("a");
+  templateLink.href=routeFor("entry","books/book-note-template.md");
+  templateLink.textContent="Book note template";
+  templateName.replaceWith(templateLink);
+ }
  const heading=summary.previousElementSibling;
  if(heading?.textContent.trim()==="Collections")heading.textContent="All books";
  const catalog=document.createElement("template");

@@ -554,7 +554,7 @@ function mount(table, options = {}) {
   function syncFacetCounts(){
     for(const details of filters.querySelectorAll("[data-ft-facet]")){
       const column=columnMap.get(details.dataset.ftFacet), count=draft.get(column.id)?.size||0;
-      const defaults={book:"All books",author:"All authors",difficulty:"All levels",theme:"All themes",status:"All statuses",notes:"Any notes","#":"Any number"};
+      const defaults={book:"All books",author:"All authors",collection:"All collections",difficulty:"All levels",theme:"All themes",status:"All statuses",notes:"Any notes","#":"Any number"};
       getBy(details,"[data-ft-facet-count]").textContent=count?count+" selected":defaults[column.label.toLowerCase()]||"All values";
     }
   }
