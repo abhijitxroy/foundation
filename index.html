@@ -1856,7 +1856,7 @@ function listView(section,folder="",historyEntry=true){
  const intro=intros[path];
  const topics=topicChildren.get(path)||[];
  const overview=intro?markdown(intro.content,{path:intro.path}):"";
- const displayOverview=section==="books"&&!folder?booksOverview(overview,topics):overview;
+ const displayOverview=section!=="books"?overview:folder?overview+booksRelatedReading(path):booksOverview(overview,topics);
  const guides=repo.guides.filter(g=>g.folder===path||(!folder&&g.folder.startsWith(section+"/")));
  const filterIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';
  $("content").innerHTML=`<div class="area-view" data-area="${esc(section)}">
@@ -1895,12 +1895,120 @@ const booksLibraryPdfPaths={
 const booksFromOutline={
  "books/finance":["The Little Book That Beats the Market","How I Made $2,000,000 in the Stock Market"]
 };
-function bookTitleMarkup(title){
- const path=Object.hasOwn(booksLibraryPdfPaths,title)?booksLibraryPdfPaths[title]:"";
+const booksLibraryReading={
+ "books/foundations": [
+  {
+   "title": "The Art of Readable Code",
+   "author": "Dustin Boswell and Trevor Foucher",
+   "theme": "Code readability",
+   "pdf": "tech/The Art of Readable Code.pdf"
+  },
+  {
+   "title": "Head First Design Patterns",
+   "author": "Eric Freeman, Elisabeth Freeman, Kathy Sierra, and Bert Bates",
+   "theme": "Software design patterns",
+   "pdf": "tech/Head First Design Patterns.pdf",
+   "note": "First edition (2004)."
+  },
+  {
+   "title": "Clean Architecture",
+   "author": "Robert C. Martin",
+   "theme": "Software architecture",
+   "pdf": "tech/Clean Architecture.pdf"
+  },
+  {
+   "title": "Introduction to Computer Theory",
+   "author": "Daniel I. A. Cohen",
+   "theme": "Computation and formal languages",
+   "pdf": "tech/Introduction to Computer Theory.pdf",
+   "note": "1986 edition. A theory reference for automata, languages, and computability."
+  }
+ ],
+ "books/mindset": [
+  {
+   "title": "Ikigai",
+   "author": "Héctor García and Francesc Miralles",
+   "theme": "Purpose and well-being",
+   "pdf": "mind/Ikigai.pdf"
+  },
+  {
+   "title": "12 Rules for Life",
+   "author": "Jordan B. Peterson",
+   "theme": "Responsibility and personal philosophy",
+   "pdf": "mind/12 Rules for Life.pdf"
+  },
+  {
+   "title": "The Last Lecture",
+   "author": "Randy Pausch with Jeffrey Zaslow",
+   "theme": "Purpose and perseverance",
+   "pdf": "life/The Last Lecture.pdf"
+  }
+ ],
+ "books/growth": [
+  {
+   "title": "Rework",
+   "author": "Jason Fried and David Heinemeier Hansson",
+   "theme": "Work and entrepreneurship",
+   "pdf": "growth/ReWork.pdf"
+  },
+  {
+   "title": "The Effective Executive",
+   "author": "Peter F. Drucker",
+   "theme": "Decision-making and management",
+   "pdf": "growth/The Effective Executive.pdf"
+  }
+ ],
+ "books/finance": [
+  {
+   "title": "Rich Dad’s Cashflow Quadrant",
+   "author": "Robert T. Kiyosaki with Sharon L. Lechter",
+   "theme": "Income and financial independence",
+   "pdf": "finance/The Cashflow Quadrant.pdf"
+  }
+ ],
+ "books/society": [
+  {
+   "title": "The Story of My Experiments with Truth",
+   "author": "M. K. Gandhi",
+   "theme": "Autobiography and civic life",
+   "pdf": "life/The Story of My Experiments with Truth.pdf",
+   "note": "Translated from Gujarati by Mahadev Desai."
+  },
+  {
+   "title": "Calcutta: Myths and History",
+   "author": "S. N. Mukherjee",
+   "theme": "Urban and social history",
+   "pdf": "history/india/states/west-bengal/cities/kolkata/books/general-history/KOL-BN-049 - Calcutta Myths and History - S. N. Mukherjee/KOL-BN-049 - Calcutta Myths and History - S. N. Mukherjee.pdf"
+  },
+  {
+   "title": "Pather Panchali",
+   "author": "Bibhutibhushan Bandyopadhyay",
+   "theme": "Bengali novel and rural life",
+   "pdf": "stories/Fiction/Bengali/01-Bibhutibhushan-Bandyopadhyay/Pather-Panchali/Pather-Panchali.pdf",
+   "note": "Bengali-language novel."
+  },
+  {
+   "title": "Our Films, Their Films",
+   "author": "Satyajit Ray",
+   "theme": "World cinema and film criticism",
+   "pdf": "stories/Misc/02-Satyajit-Ray/Misc/Our-Films-Their-Films.pdf"
+  }
+ ]
+};
+function bookTitleMarkup(title,pdf){
+ const path=pdf||(Object.hasOwn(booksLibraryPdfPaths,title)?booksLibraryPdfPaths[title]:"");
  if(!path)return esc(title);
  const url="https://abhijitxroy.github.io/books/"+path.split("/").map(encodeURIComponent).join("/");
  return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(title+" (PDF, opens in a new tab)")+'">'+esc(title)+
   '<span class="book-pdf-mark"><svg class="ft-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 14h8"/></svg></span></a>';
+}
+function booksRelatedReading(path){
+ const books=booksLibraryReading[path];
+ if(!books?.length)return "";
+ const context=path==="books/society"?'<p>These selections connect public life with literature, Bengal’s history, and world cinema.</p>':"";
+ return '<h2>More from the Books Library</h2>'+context+'<ul>'+books.map(({title,author,pdf,note})=>
+  '<li>'+bookTitleMarkup(title,pdf)+' <span class="book-tree-note">('+esc(author)+')'+(note?' '+esc(note):"")+'</span></li>'
+ ).join("")+'</ul>';
 }
 function booksOverview(overview,topics){
  const page=document.createElement("template");
@@ -1937,11 +2045,19 @@ function booksOverview(overview,topics){
    const key=title.toLocaleLowerCase();
    if(!books.has(key))books.set(key,{title,details:new Map()});
   }
+  for(const {title,author,theme,pdf,note} of booksLibraryReading[topic]||[]){
+   const key=title.toLocaleLowerCase();
+   const book=books.get(key)||{title,details:new Map()};
+   if(author&&!book.details.has("Author"))book.details.set("Author",esc(author));
+   if(!book.details.has("Theme"))book.details.set("Theme",esc(theme));
+   if(note&&!book.details.has("Notes"))book.details.set("Notes",esc(note));
+   books.set(key,{...book,pdf});
+  }
   const link='<a class="book-collection-link" data-collection="'+esc(topic.split("/").pop())+'" href="'+
    routeFor("topic",topic)+'">'+esc(topicName(topic))+'</a>';
   const leaves=[];
   for(const book of books.values()){
-   const titleLink=bookTitleMarkup(book.title);
+   const titleLink=bookTitleMarkup(book.title,book.pdf);
    rows.push({...book,titleLink,collection:link});
    leaves.push("<li>"+titleLink+"</li>");
   }
