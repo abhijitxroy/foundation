@@ -351,6 +351,26 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .sidebar [data-section="games"]{--sidebar-icon-color:#71e7cd}
 .sidebar [data-section="wishlist"]{--sidebar-icon-color:#ffe08b}
 .sidebar [data-section="resources"]{--sidebar-icon-color:#9cbaff}
+
+.reader-body pre.structure-tree{
+ --tree-line:#59718d;--tree-root:#204769;--tree-planned:#78420e;--tree-planned-bg:#ffefd5;
+ --tree-cyan:#066478;--tree-green:#146245;--tree-violet:#69439b;--tree-orange:#8b440e;--tree-pink:#8a3e64;
+ color:var(--ink);background:var(--field);border:1px solid var(--line);
+ line-height:1.8;padding:12px 15px;
+}
+[data-theme="dashboard"] .reader-body pre.structure-tree{
+ --tree-line:#92a8c3;--tree-root:#d8e7ff;--tree-planned:#ffcc91;--tree-planned-bg:#ffb7601c;
+ --tree-cyan:#85edf7;--tree-green:#74f0a7;--tree-violet:#d5c6ff;--tree-orange:#ffc187;--tree-pink:#ffaccf;
+}
+.structure-tree .tree-root{color:var(--tree-root);font-weight:750}
+.structure-tree .tree-connector{color:var(--tree-line)}
+.structure-tree .tree-label{color:var(--tree-tone);font-weight:650}
+.structure-tree .tree-label[data-tone="cyan"]{--tree-tone:var(--tree-cyan)}
+.structure-tree .tree-label[data-tone="green"]{--tree-tone:var(--tree-green)}
+.structure-tree .tree-label[data-tone="violet"]{--tree-tone:var(--tree-violet)}
+.structure-tree .tree-label[data-tone="orange"]{--tree-tone:var(--tree-orange)}
+.structure-tree .tree-label[data-tone="pink"]{--tree-tone:var(--tree-pink)}
+.structure-tree .tree-planned{color:var(--tree-planned);background:var(--tree-planned-bg);border-radius:4px}
 </style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><button class="nav-item active" data-view="home" id="homeNav"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></button><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -570,7 +590,33 @@ function docCard(d){return `<a class="doc-card" data-doc="${d.id}" href="${route
 
 function inline(s,doc){return linkMarkup(s,doc);}
 function resolvePath(from,to){if(/^(https?:|mailto:|#|data:)/i.test(to))return to;if(to.startsWith('/'))return to.replace(/^\/+/, '');let stack=from.split('/');stack.pop();for(let part of to.split('/')){if(part==='..')stack.pop();else if(part!=='.')stack.push(part);}return stack.join('/');}
-function markdown(md,doc){let lines=md.replace(/\r/g,'').split('\n'),out='',i=0;while(i<lines.length){let l=lines[i];if(!l.trim()){i++;continue;}if(/^```/.test(l)){let lang=l.slice(3).trim(),code=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;out+=`<pre><code>${esc(code.join('\n'))}</code></pre>`;continue;}if(/^\s*\|/.test(l)&&i+1<lines.length&&/^\s*\|?\s*:?-{3,}/.test(lines[i+1])){let rows=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){rows.push(lines[i].trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim()));i++;}let head=rows.shift()||[];rows=rows.filter(r=>!r.every(x=>/^:?-{3,}:?$/.test(x)));out+='<table><thead><tr>'+head.map(c=>`<th>${inline(c,doc)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,j)=>`<td>${inline(r[j]||'',doc)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';continue;}let hm=l.match(/^(#{1,6})\s+(.+?)\s*#*$/);if(hm){let n=hm[1].length;out+=`<h${n}>${inline(hm[2],doc)}</h${n}>`;i++;continue;}if(/^\s*([-*_])\1\1+\s*$/.test(l)){out+='<hr>';i++;continue;}if(/^>/.test(l)){let q=[];while(i<lines.length&&/^>/.test(lines[i]))q.push(lines[i++].replace(/^>\s?/,''));out+=`<blockquote>${q.map(x=>`<p>${inline(x,doc)}</p>`).join('')}</blockquote>`;continue;}let ul=l.match(/^\s*[-*+]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/);if(ul||ol){let ordered=!!ol,tag=ordered?'ol':'ul',items=[];while(i<lines.length){let m=lines[i].match(ordered?/^\s*\d+[.)]\s+(.*)/:/^\s*[-*+]\s+(.*)/);if(!m)break;let t=m[1],check=t.match(/^\[([ xX])\]\s*(.*)$/);items.push(`<li>${check?`<input type="checkbox" disabled ${check[1].toLowerCase()==='x'?'checked':''}> `:''}${inline(check?check[2]:t,doc)}</li>`);i++;}out+=`<${tag}>${items.join('')}</${tag}>`;continue;}if(/^<[^>]+>/.test(l)){let raw=[];while(i<lines.length&&lines[i].trim())raw.push(lines[i++]);out+=raw.join('\n');continue;}let para=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6}\s|```|\s*\||\s*[-*+]\s|\s*\d+[.)]\s|>|\s*([-*_])\2\2)/.test(lines[i]))para.push(lines[i++]);out+=`<p>${para.map(x=>inline(x,doc)).join('<br>')}</p>`;}return out;}
+
+const treeBranch=/^([ \t│]*)([├└]─+[ \t]*)(\S.*)$/u;
+const treeTones=["cyan","green","violet","orange","pink"];
+function codeBlock(lines,language){
+ const treeLanguage=/^(?:text|plain|plaintext)?$/i.test(language);
+ const hasBranches=lines.filter(line=>treeBranch.test(line)).length>1;
+ const hasBoxDrawing=lines.some(line=>/[┌┐┬┴┼]/u.test(line));
+ if(!treeLanguage||!hasBranches||hasBoxDrawing)return "<pre><code>"+esc(lines.join("\n"))+"</code></pre>";
+ const firstLine=lines.findIndex(line=>line.trim());
+ const branchIndent=lines.find(line=>treeBranch.test(line)).match(treeBranch)[1].length;
+ let topBranch=-1;
+ const parts=lines.map((line,index)=>{
+  const branch=line.match(treeBranch);
+  if(!branch){
+   if(index===firstLine)return '<span class="tree-root">'+esc(line)+'</span>';
+   if(/^[ \t│]+$/u.test(line))return '<span class="tree-connector">'+esc(line)+'</span>';
+   return esc(line);
+  }
+  const [,indent,connector,label]=branch;
+  if(indent.length<=branchIndent||topBranch<0)topBranch++;
+  const status=label.match(/^(.*?)([ \t]*)(\(planned\))([ \t]*)$/i);
+  const content=status?esc(status[1])+esc(status[2])+'<span class="tree-planned">'+esc(status[3])+'</span>'+esc(status[4]):esc(label);
+  return '<span class="tree-connector">'+esc(indent+connector)+'</span><span class="tree-label" data-tone="'+treeTones[topBranch%treeTones.length]+'">'+content+'</span>';
+ });
+ return '<pre class="structure-tree" tabindex="0" role="region" aria-label="Structure diagram"><code>'+parts.join("\n")+'</code></pre>';
+}
+function markdown(md,doc){let lines=md.replace(/\r/g,'').split('\n'),out='',i=0;while(i<lines.length){let l=lines[i];if(!l.trim()){i++;continue;}if(/^```/.test(l)){let lang=l.slice(3).trim(),code=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;out+=codeBlock(code,lang);continue;}if(/^\s*\|/.test(l)&&i+1<lines.length&&/^\s*\|?\s*:?-{3,}/.test(lines[i+1])){let rows=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){rows.push(lines[i].trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim()));i++;}let head=rows.shift()||[];rows=rows.filter(r=>!r.every(x=>/^:?-{3,}:?$/.test(x)));out+='<table><thead><tr>'+head.map(c=>`<th>${inline(c,doc)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,j)=>`<td>${inline(r[j]||'',doc)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';continue;}let hm=l.match(/^(#{1,6})\s+(.+?)\s*#*$/);if(hm){let n=hm[1].length;out+=`<h${n}>${inline(hm[2],doc)}</h${n}>`;i++;continue;}if(/^\s*([-*_])\1\1+\s*$/.test(l)){out+='<hr>';i++;continue;}if(/^>/.test(l)){let q=[];while(i<lines.length&&/^>/.test(lines[i]))q.push(lines[i++].replace(/^>\s?/,''));out+=`<blockquote>${q.map(x=>`<p>${inline(x,doc)}</p>`).join('')}</blockquote>`;continue;}let ul=l.match(/^\s*[-*+]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/);if(ul||ol){let ordered=!!ol,tag=ordered?'ol':'ul',items=[];while(i<lines.length){let m=lines[i].match(ordered?/^\s*\d+[.)]\s+(.*)/:/^\s*[-*+]\s+(.*)/);if(!m)break;let t=m[1],check=t.match(/^\[([ xX])\]\s*(.*)$/);items.push(`<li>${check?`<input type="checkbox" disabled ${check[1].toLowerCase()==='x'?'checked':''}> `:''}${inline(check?check[2]:t,doc)}</li>`);i++;}out+=`<${tag}>${items.join('')}</${tag}>`;continue;}if(/^<[^>]+>/.test(l)){let raw=[];while(i<lines.length&&lines[i].trim())raw.push(lines[i++]);out+=raw.join('\n');continue;}let para=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6}\s|```|\s*\||\s*[-*+]\s|\s*\d+[.)]\s|>|\s*([-*_])\2\2)/.test(lines[i]))para.push(lines[i++]);out+=`<p>${para.map(x=>inline(x,doc)).join('<br>')}</p>`;}return out;}
 function openDoc(id,historyEntry=true){let d=docs[id];if(!d)return;rememberRoute('entry',d.path,historyEntry);currentDoc=d;currentSection=d.section;currentFolder=d.folder;$('breadcrumb').textContent='Foundation / '+d.sectionTitle+' / '+d.title;setActive();$('content').innerHTML=`<button class="back-btn" id="docBack">← Back to ${esc(d.sectionTitle)}</button><article class="reader"><header class="reader-top"><div class="info-pills">${pill(d.sectionTitle)}${d.kind?pill(d.kind,kindColors[d.kind]):""}</div><h1>${esc(d.title)}</h1><div class="reader-source"><a class="info-pill" data-tone="violet" href="${sourceLink(d.path)}">View source on GitHub ↗</a>${favoriteButton(d)}</div></header><div class="reader-body">${markdown(d.content,d)}</div></article>`;$('docBack').onclick=()=>{listView(d.section,d.folder===d.section?'':d.folder);focusContent();};enhanceTables();window.scrollTo(0,0);}
 function enhanceTables(){
  document.querySelectorAll('.reader-body table').forEach(table=>{
