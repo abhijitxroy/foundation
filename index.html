@@ -5,6 +5,7 @@
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 14px}.content{padding:17px 14px 45px}.hero{padding:23px}.hero h2{font-size:23px}.grid,.doc-list{grid-template-columns:1fr}.reader{padding:22px 18px}.reader-top h1{font-size:23px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}}
 /* Foundation appearance and reader controls */
 :root {--surface:var(--paper);--field:#f8fafc;--focus:#176db3;--glass-level:.45;--control:6px}
+:root[data-theme="white"]{color-scheme:light}
 :root[data-theme="dashboard"] {
  color-scheme:dark;--nav:#101827;--nav2:#17253a;--nav3:#23395a;--accent:#85edf7;
  --bg:#101828;--paper:#1a2537;--ink:#edf4ff;--muted:#acbdd1;--line:#35455e;
@@ -592,6 +593,13 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 .reader-body .book-tree ul{margin:0;padding-inline-start:15px;border-inline-start:1px solid var(--line);list-style:none}
 .reader-body .book-tree li{position:relative;margin:0;padding:4px 0;overflow-wrap:anywhere}
 .book-tree li::before{content:"";position:absolute;inset-inline-start:-15px;inset-block-start:1em;width:9px;border-block-start:1px solid var(--line)}
+.book-collection-link[data-collection="foundations"]{--collection-color:light-dark(#1c677e,#8be7f2)}
+.book-collection-link[data-collection="mindset"]{--collection-color:light-dark(#624293,#ccb9ff)}
+.book-collection-link[data-collection="growth"]{--collection-color:light-dark(#28654b,#8ce4aa)}
+.book-collection-link[data-collection="finance"]{--collection-color:light-dark(#895213,#ffca81)}
+.book-collection-link[data-collection="society"]{--collection-color:light-dark(#9a3657,#ff9eb3)}
+.reader-body a.book-collection-link{color:var(--collection-color,var(--focus))}
+.reader-body a.book-collection-link:hover{text-decoration:underline}
 .book-tree-note{color:var(--muted);font-size:.9em}
 .book-pdf-mark{display:inline-flex;align-items:center;margin-inline-start:.35em;vertical-align:middle}
 .book-pdf-mark svg{width:14px;height:14px}
@@ -1929,7 +1937,8 @@ function booksOverview(overview,topics){
    const key=title.toLocaleLowerCase();
    if(!books.has(key))books.set(key,{title,details:new Map()});
   }
-  const link='<a href="'+routeFor("topic",topic)+'">'+esc(topicName(topic))+'</a>';
+  const link='<a class="book-collection-link" data-collection="'+esc(topic.split("/").pop())+'" href="'+
+   routeFor("topic",topic)+'">'+esc(topicName(topic))+'</a>';
   const leaves=[];
   for(const book of books.values()){
    const titleLink=bookTitleMarkup(book.title);
