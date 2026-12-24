@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dashboard"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="description" content="Explore Foundation’s knowledge library across technology, learning, books, culture, and more."><title>Foundation</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23152236%22%2F%3E%3Cpath%20fill%3D%22%2385edf7%22%20d%3D%22M7%2012h18L16%206zm3%202h3v9h-3zm4.5%200h3v9h-3zm4.5%200h3v9h-3zM7%2025h18v2H7z%22%2F%3E%3C%2Fsvg%3E">
+<html lang="en" data-theme="dashboard"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="dark light"><meta name="description" content="Explore Foundation’s knowledge library across technology, learning, books, culture, and more."><title>Foundation</title><base target="_blank"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23152236%22%2F%3E%3Cpath%20fill%3D%22%2385edf7%22%20d%3D%22M7%2012h18L16%206zm3%202h3v9h-3zm4.5%200h3v9h-3zm4.5%200h3v9h-3zM7%2025h18v2H7z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{--nav:#0b1929;--nav2:#14283f;--nav3:#1c3856;--accent:#4e8fc9;--bg:#f3f6fa;--paper:#fff;--ink:#182536;--muted:#68788b;--line:#dce4ed;--soft:#eaf1f8;--shadow:0 8px 28px rgba(22,43,67,.08);--radius:13px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:286px;background:var(--nav);color:#e8eef7;overflow:auto;z-index:20;border-right:1px solid #20364f}.brand{padding:24px 22px 18px;border-bottom:1px solid #23384f}.brand-mark{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8ea9c5;font-weight:700}.brand h1{font-size:22px;line-height:1.2;margin:7px 0 4px;color:#fff}.brand p{font-size:12px;color:#9eb0c4;margin:0}.nav-label{padding:17px 18px 7px;color:#7892ad;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.nav-item,.folder-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 18px;border:0;background:transparent;color:#c9d5e2;text-align:left;cursor:pointer;font:inherit;font-size:13px}.nav-item:hover,.folder-item:hover{background:#142b44;color:#fff}.nav-item.active,.folder-item.active{background:#1b3c5d;color:#fff;border-left:3px solid #73b5ed;padding-left:15px}.nav-count{margin-left:auto;color:#8299b2;font-size:11px}.folder-tree{padding:0 0 20px}.folder-item{padding-left:30px;font-size:12px;color:#9fb1c4}.folder-item .folder-dot{width:5px;height:5px;border-radius:50%;background:#6487aa;flex:none}.main{margin-left:286px;min-height:100vh}.topbar{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 30px;gap:15px;position:sticky;top:0;z-index:10}.mobile-menu{display:none;border:0;background:transparent;font-size:22px}.crumb{color:var(--muted);font-size:12px}.search-results{display:none;position:absolute;top:calc(100% + 7px);left:0;right:0;max-height:min(55vh,28rem);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:30}.search-results.show{display:block}.search-hit{display:block;width:100%;border:0;border-bottom:1px solid #edf1f5;background:#fff;text-align:left;padding:11px 14px;cursor:pointer}.search-hit:hover{background:#f1f6fb}.search-hit strong{display:block;color:#233b55;font-size:13px}.search-hit small{color:#718197}.search-hit span{display:block;color:#596b7f;font-size:12px;margin-top:3px}.content{max-width:1440px;margin:0 auto;padding:28px 32px 70px}.hero{background:linear-gradient(120deg,#102b47,#1d496e);border-radius:16px;color:#fff;padding:30px 34px;margin-bottom:24px;box-shadow:var(--shadow)}.hero-kicker{color:#a9c8e5;text-transform:uppercase;letter-spacing:1.6px;font-size:10px;font-weight:800}.hero h2{font-size:28px;line-height:1.2;margin:8px 0}.hero p{max-width:720px;color:#d2e0ed;margin:8px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0 28px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 3px 14px rgba(22,43,67,.035)}.stat b{font-size:23px;display:block;color:#173a5d}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:24px 0 14px}.section-head h2{font-size:19px;margin:0;color:#1a314b}.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:8px;align-items:center}.select,.text-filter{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 10px;color:#40536a;font:inherit;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 18px;cursor:pointer;transition:.15s;min-height:115px}.module-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b7cde1}.module-card .eyebrow{font-size:10px;color:#6f8ba8;text-transform:uppercase;letter-spacing:1px;font-weight:800}.module-card h3{font-size:16px;margin:5px 0 3px;color:#1a3857}.module-card p{font-size:12px;color:var(--muted);margin:0}.module-card .count{display:inline-block;margin-top:10px;background:#edf4fa;color:#3c6387;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700}.doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.doc-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 15px;cursor:pointer;min-width:0}.doc-card:hover{border-color:#8eb3d5;box-shadow:0 4px 16px rgba(20,55,85,.07)}.doc-card h3{margin:0;color:#203d5a;font-size:13px;line-height:1.4}.doc-card small{display:block;color:#8492a2;font-size:10px;margin-top:5px;overflow-wrap:anywhere}.doc-card p{font-size:11px;color:#637489;margin:7px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.reader{background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 42px;box-shadow:0 4px 20px rgba(20,43,68,.04);max-width:1000px;margin:0 auto}.reader-top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:25px}.reader-top .path{font-size:11px;color:#7b8da1;overflow-wrap:anywhere;text-transform:uppercase;letter-spacing:1px}.reader-top h1{font-size:28px;line-height:1.25;color:#173957;margin:8px 0}.reader-body{font-size:14px;color:#26384b;overflow-wrap:anywhere}.reader-body h1,.reader-body h2,.reader-body h3,.reader-body h4{color:#193b5b;line-height:1.3;margin:1.5em 0 .55em}.reader-body h1{font-size:25px}.reader-body h2{font-size:20px;border-bottom:1px solid #e6edf3;padding-bottom:7px}.reader-body h3{font-size:16px}.reader-body p{margin:0 0 13px}.reader-body ul,.reader-body ol{padding-left:25px}.reader-body li{margin:4px 0}.reader-body blockquote{border-left:4px solid #6c9bc4;background:#f2f7fb;padding:10px 16px;margin:16px 0;color:#53687d}.reader-body pre{background:#122338;color:#e5edf5;padding:16px;border-radius:9px;overflow:auto;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}.reader-body code{background:#eef2f6;border-radius:4px;padding:2px 5px;font:12px ui-monospace,monospace}.reader-body pre code{background:transparent;padding:0;color:inherit}.reader-body table{border-collapse:collapse;width:100%;font-size:12px;margin:16px 0;display:table}.reader-body th,.reader-body td{border:1px solid #dce5ed;padding:8px 10px;text-align:left;vertical-align:top}.reader-body th{background:#edf3f8;color:#244461;cursor:pointer}.reader-body tr:nth-child(even){background:#fafcfe}.reader-body img{max-width:100%;height:auto;border-radius:8px}.reader-body a{color:#246da7;text-decoration:none}.reader-body a:hover{text-decoration:underline}.table-tools{display:flex;gap:8px;align-items:center;margin:12px 0 6px}.table-tools input{padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:11px}.table-tools span{font-size:11px;color:#77889a}.back-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 12px;cursor:pointer;color:#36536e;font:inherit;font-size:12px;margin-bottom:15px}.empty{padding:36px;text-align:center;color:#7b8998;background:#fff;border:1px dashed #cbd6e1;border-radius:12px}.footer-note{margin-top:35px;text-align:center;color:#94a0ad;font-size:10px}.hidden{display:none!important}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:22px}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{padding:0 14px}.content{padding:17px 14px 45px}.hero{padding:23px}.hero h2{font-size:23px}.grid,.doc-list{grid-template-columns:1fr}.reader{padding:22px 18px}.reader-top h1{font-size:23px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}}
@@ -426,7 +426,12 @@ html[data-theme="white"] .topbar{backdrop-filter:blur(calc(var(--glass-level)*18
 .area-view .repo-title h3{font-size:15px}
 .area-view .repository-panel{margin-top:0}
 @media(max-width:620px){.area-filter{width:100%}.area-topics{gap:8px}}
-</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><button class="nav-item active" data-view="home" id="homeNav"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></button><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
+
+.sidebar a.nav-item,.area-header a.back-btn,#content>a.back-btn,.search-results a.search-hit{text-decoration:none}
+.area-header a.back-btn,#content>a.back-btn{display:inline-flex;align-items:center}
+.search-results a.search-hit{box-sizing:border-box}
+.skip-link{border:0;cursor:pointer;font:inherit}
+</style></head><body><button type="button" class="skip-link" id="skipToContent">Skip to content</button><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">A WORLD OF KNOWLEDGE</div><h1>Foundation</h1><p>Learn something new every day</p></div><div class="nav-label">Library</div><a class="nav-item active" data-view="home" id="homeNav" href="#home"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Foundation / Overview</div><div class="site-controls"><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
 <a data-tool="favorites" href="#tool/favorites" data-tone="orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z"/></svg><span>Favorites</span></a>
@@ -536,10 +541,6 @@ function dismissResults(clear=false){
  if(clear){$("globalSearch").value="";searchState.query="";}
  $("clearSearch").disabled=!$("globalSearch").value;
 }
-function focusContent(){
- const heading=$("content").querySelector("h1,h2");
- if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
-}
 function visibleFilters(input){
  const query=input.value.trim().toLocaleLowerCase();
  let shown=0;
@@ -591,7 +592,7 @@ function prettyName(s){return String(s||'').split('/').pop().replace(/[-_]+/g,' 
 function shortText(s){return s.replace(/```[\s\S]*?```/g,' ').replace(/[#>*_`|\[\]()!-]/g,' ').replace(/\s+/g,' ').trim();}
 const sidebarShapes={"tech":"<rect x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3\"/>","learning":"<path d=\"m2 9 10-5 10 5-10 5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6\"/>","books":"<path d=\"M3 5c3-1 6-.5 9 2 3-2.5 6-3 9-2v14c-3-1-6-.5-9 2-3-2.5-6-3-9-2Zm9 2v14M6 9c1.2 0 2.2.3 3.2.9m5.6 0c1-.6 2-.9 3.2-.9\"/>","areas-of-interest":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3Z\"/>","entertainment":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4\"/>","games":"<path d=\"M7 7h10c2 0 3.2 1.2 3.7 3.1l1.1 4.7c.7 3-2.1 4.5-4.1 2.7l-2.1-1.9H8.4l-2.1 1.9c-2 1.8-4.8.3-4.1-2.7l1.1-4.7C3.8 8.2 5 7 7 7Zm1 2.5v4m-2-2h4m5 1h.01m3-2h.01\"/>","wishlist":"<path d=\"m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z\"/>","resources":"<path d=\"M3 7V6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1M3 7v11a2 2 0 0 0 2 2h13a2 2 0 0 0 1.9-1.5l1.8-7A2 2 0 0 0 19.8 9H7l-4 5\"/>"};
 function renderNav(){
- $("mainNav").innerHTML=sections.map(area=>`<button class="nav-item" data-section="${esc(area.id)}"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${sidebarShapes[area.id]||""}</svg><span>${esc(area.title)}</span></button>`).join("");
+ $("mainNav").innerHTML=sections.map(area=>`<a class="nav-item" data-section="${esc(area.id)}" href="${routeFor("area",area.id)}"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${sidebarShapes[area.id]||""}</svg><span>${esc(area.title)}</span></a>`).join("");
 }
 function setActive(){document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='home'&&!currentSection&&!currentDoc||b.dataset.section===currentSection&&!currentFolder&&!currentDoc));document.querySelectorAll('.folder-item').forEach(b=>b.classList.toggle('active',b.dataset.folder===currentFolder&&!currentDoc));}
 function home(historyEntry=true){
@@ -651,6 +652,11 @@ function sectionEntries(items,base){
  return `<section class="area-section entry-section" aria-labelledby="areaEntries"><h3 class="area-section-title" id="areaEntries">Entries</h3>${[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([name,entries])=>
   `<div class="entry-group">${name?`<h4 class="entry-group-title">${esc(name)}</h4>`:""}<div class="doc-list">${entries.map(entry=>docCard(entry,name)).join("")}</div></div>`).join("")}</section>`;
 }
+function areaBackRoute(section,folder){
+ if(!folder)return "#home";
+ const parent=folder.split("/").slice(0,-1).join("/");
+ return parent===section?routeFor("area",section):routeFor("topic",parent);
+}
 function listView(section,folder="",historyEntry=true){
  const area=sections.find(item=>item.id===section);
  if(!area){home(historyEntry);return;}
@@ -667,7 +673,7 @@ function listView(section,folder="",historyEntry=true){
  const guides=repo.guides.filter(g=>g.folder===path||(!folder&&g.folder.startsWith(section+"/")));
  const filterIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>';
  $("content").innerHTML=`<div class="area-view" data-area="${esc(section)}">
- <header class="area-header"><button type="button" class="back-btn" id="backBtn">← ${folder?"Parent topic":"All areas"}</button>
+ <header class="area-header"><a class="back-btn" href="${areaBackRoute(section,folder)}">← ${folder?"Parent topic":"All areas"}</a>
  <div class="area-header-main"><div class="area-title"><span class="area-glyph">${areaIcon(folder?folderShape(folder):sidebarShapes[section])}</span>
  <div><h2>${esc(label)}</h2>${folder?"":`<p>${esc(areaText[section])}</p>`}</div></div>
  <div class="area-filter">${filterIcon}<input class="text-filter" id="moduleFilter" type="search" aria-label="Filter topics and entries" placeholder="Filter topics and entries…"></div></div>
@@ -679,11 +685,6 @@ function listView(section,folder="",historyEntry=true){
  ${guideCards(guides)}${sectionEntries(entries,path)}
  ${entries.length||intro||topics.length||guides.length?"":`<div class="empty">This topic is planned. <a class="info-pill" data-tone="orange" href="${folderLink(path)}">Browse its files on GitHub ↗</a></div>`}
  <div class="empty" id="moduleEmpty" role="status" hidden>No matching topics or entries in this area.</div></div>`;
- $("backBtn").onclick=()=>{
-  if(!folder)home();
-  else{const parent=folder.split("/").slice(0,-1).join("/");listView(section,parent===section?"":parent);}
-  focusContent();
- };
  $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget);
  enhanceTables();
 }
@@ -752,7 +753,7 @@ function codeBlock(lines,language){
  return '<pre class="structure-tree" tabindex="0" role="region" aria-label="Structure diagram"><code>'+parts.join("\n")+'</code></pre>';
 }
 function markdown(md,doc){let lines=md.replace(/\r/g,'').split('\n'),out='',i=0;while(i<lines.length){let l=lines[i];if(!l.trim()){i++;continue;}if(/^```/.test(l)){let lang=l.slice(3).trim(),code=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))code.push(lines[i++]);i++;out+=codeBlock(code,lang);continue;}if(/^\s*\|/.test(l)&&i+1<lines.length&&/^\s*\|?\s*:?-{3,}/.test(lines[i+1])){let rows=[];while(i<lines.length&&/^\s*\|/.test(lines[i])){rows.push(lines[i].trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim()));i++;}let head=rows.shift()||[];rows=rows.filter(r=>!r.every(x=>/^:?-{3,}:?$/.test(x)));out+='<table><thead><tr>'+head.map(c=>`<th>${inline(c,doc)}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,j)=>`<td>${inline(r[j]||'',doc)}</td>`).join('')+'</tr>').join('')+'</tbody></table>';continue;}let hm=l.match(/^(#{1,6})\s+(.+?)\s*#*$/);if(hm){let n=hm[1].length;out+=`<h${n}>${inline(hm[2],doc)}</h${n}>`;i++;continue;}if(/^\s*([-*_])\1\1+\s*$/.test(l)){out+='<hr>';i++;continue;}if(/^>/.test(l)){let q=[];while(i<lines.length&&/^>/.test(lines[i]))q.push(lines[i++].replace(/^>\s?/,''));out+=`<blockquote>${q.map(x=>`<p>${inline(x,doc)}</p>`).join('')}</blockquote>`;continue;}let ul=l.match(/^\s*[-*+]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/);if(ul||ol){let ordered=!!ol,tag=ordered?'ol':'ul',items=[];while(i<lines.length){let m=lines[i].match(ordered?/^\s*\d+[.)]\s+(.*)/:/^\s*[-*+]\s+(.*)/);if(!m)break;let t=m[1],check=t.match(/^\[([ xX])\]\s*(.*)$/);items.push(`<li>${check?`<input type="checkbox" disabled ${check[1].toLowerCase()==='x'?'checked':''}> `:''}${inline(check?check[2]:t,doc)}</li>`);i++;}out+=`<${tag}>${items.join('')}</${tag}>`;continue;}if(/^<[^>]+>/.test(l)){let raw=[];while(i<lines.length&&lines[i].trim())raw.push(lines[i++]);out+=raw.join('\n');continue;}let para=[l];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6}\s|```|\s*\||\s*[-*+]\s|\s*\d+[.)]\s|>|\s*([-*_])\2\2)/.test(lines[i]))para.push(lines[i++]);out+=`<p>${para.map(x=>inline(x,doc)).join('<br>')}</p>`;}return out;}
-function openDoc(id,historyEntry=true){let d=docs[id];if(!d)return;rememberRoute('entry',d.path,historyEntry);currentDoc=d;currentSection=d.section;currentFolder=d.folder;$('breadcrumb').textContent='Foundation / '+d.sectionTitle+' / '+d.title;setActive();$('content').innerHTML=`<button class="back-btn" id="docBack">← Back to ${esc(d.sectionTitle)}</button><article class="reader"><header class="reader-top"><div class="info-pills">${pill(d.sectionTitle)}${d.kind?pill(d.kind,kindColors[d.kind]):""}</div><h1>${esc(d.title)}</h1><div class="reader-source"><a class="info-pill" data-tone="violet" href="${sourceLink(d.path)}">View source on GitHub ↗</a>${favoriteButton(d)}</div></header><div class="reader-body">${markdown(d.content,d)}</div></article>`;$('docBack').onclick=()=>{listView(d.section,d.folder===d.section?'':d.folder);focusContent();};enhanceTables();window.scrollTo(0,0);}
+function openDoc(id,historyEntry=true){let d=docs[id];if(!d)return;rememberRoute('entry',d.path,historyEntry);currentDoc=d;currentSection=d.section;currentFolder=d.folder;$('breadcrumb').textContent='Foundation / '+d.sectionTitle+' / '+d.title;setActive();$('content').innerHTML=`<a class="back-btn" href="${d.folder===d.section?routeFor("area",d.section):routeFor("topic",d.folder)}">← Back to ${esc(d.sectionTitle)}</a><article class="reader"><header class="reader-top"><div class="info-pills">${pill(d.sectionTitle)}${d.kind?pill(d.kind,kindColors[d.kind]):""}</div><h1>${esc(d.title)}</h1><div class="reader-source"><a class="info-pill" data-tone="violet" href="${sourceLink(d.path)}">View source on GitHub ↗</a>${favoriteButton(d)}</div></header><div class="reader-body">${markdown(d.content,d)}</div></article>`;enhanceTables();window.scrollTo(0,0);}
 function enhanceTables(){
  document.querySelectorAll('.reader-body table').forEach(table=>{
   const body=table.tBodies[0];
@@ -840,7 +841,11 @@ function renderSearch(){
   shown.map((hit,index)=>{
    const text=shortText(hit.text),at=text.toLowerCase().indexOf(query);
    const snippet=at>=0?text.slice(Math.max(0,at-65),at+150):text.slice(0,150);
-   return `<button type="button" class="search-hit" data-hit="${index}"><strong>${esc(hit.title)}</strong><small>${pill(hit.category,kindColors[hit.category]||"cyan")}</small><span class="hit-snippet">${esc(snippet)}</span></button>`;
+   let href;
+   if(hit.type==="guide")href=siteRoot+encodedPath(hit.path);
+   else if(hit.type==="doc")href=routeFor("entry",hit.path);
+   else href=routeFor(hit.path.includes("/")?"topic":"area",hit.path);
+   return `<a class="search-hit" href="${esc(href)}" data-hit="${index}"><strong>${esc(hit.title)}</strong><small>${pill(hit.category,kindColors[hit.category]||"cyan")}</small><span class="hit-snippet">${esc(snippet)}</span></a>`;
   }).join("")+(shown.length<filtered.length?'<button type="button" class="info-pill search-more" data-tone="cyan">Show more results</button>':"");
  results.classList.add("show");
  $("searchStatus").textContent=summary;
@@ -849,14 +854,6 @@ function renderSearch(){
   if(next===type)return;
   searchState.type=next;searchState.limit=searchPageSize;renderSearch();results.scrollTop=0;
   results.querySelector(`[data-search-type="${next}"]`).focus();
- });
- results.querySelectorAll("[data-hit]").forEach(button=>button.onclick=()=>{
-  const hit=shown[Number(button.dataset.hit)];
-  dismissResults(true);
-  if(hit.type==="guide"){location.assign(siteRoot+encodedPath(hit.path));return;}
-  if(hit.type==="doc")openDoc(hit.id);
-  else listView(hit.path.split("/")[0],hit.path.includes("/")?hit.path:"");
-  focusContent();
  });
  const more=results.querySelector(".search-more");
  if(more)more.onclick=()=>{
@@ -1216,7 +1213,11 @@ setupSettings();
 renderNav();
 renderRoute();
 window.addEventListener("hashchange",renderRoute);
-$("homeNav").onclick=()=>{home();toggleNav(false);focusContent();};
+$("skipToContent").onclick=()=>{
+ const main=$("main-content");
+ main.focus();
+ main.scrollIntoView({block:"start"});
+};
 $("mobileMenu").onclick=()=>{
  const open=!$("sidebar").classList.contains("open");
  toggleNav(open);
@@ -1236,7 +1237,7 @@ function resultKeys(event){
  event.preventDefault();
  clearTimeout(searchTimer);
  search(event.currentTarget.value);
- const first=$("searchResults").querySelector("button.search-hit");
+ const first=$("searchResults").querySelector("a.search-hit");
  if(!first)return;
  toggleNav(false);
  if(event.key==="Enter")first.click();else first.focus();
@@ -1245,7 +1246,7 @@ $("globalSearch").addEventListener("input",event=>updateSearch(event.target.valu
 $("globalSearch").addEventListener("keydown",resultKeys);
 $("searchResults").addEventListener("keydown",event=>{
  if(event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
- const hits=[...$("searchResults").querySelectorAll("button.search-hit")];
+ const hits=[...$("searchResults").querySelectorAll("a.search-hit")];
  const index=hits.indexOf(document.activeElement);
  if(index<0)return;
  event.preventDefault();
@@ -1266,21 +1267,11 @@ document.addEventListener("click",event=>{
  if(!event.target.closest(".appearance")&&$("appearancePanel").open)openAppearance(false);
  if(!event.target.closest(".settings"))openSettings(false);
  const tool=event.target.closest("a[data-tool]");
- if(tool&&primaryClick(event)){
-  event.preventDefault();openSettings(false);renderPersonal(tool.dataset.tool);focusContent();return;
- }
+ if(tool&&primaryClick(event))openSettings(false);
  const favorite=event.target.closest("#favoriteButton");
  if(favorite&&currentDoc){changeFavorite(currentDoc.path,favorite);return;}
  if(!event.composedPath().some(node=>node instanceof Element&&node.matches(".top-search")))dismissResults();
- const key=event.target.closest("[data-section]");
- if(key){listView(key.dataset.section);toggleNav(false);focusContent();}
- const anchor=event.target.closest("a[data-section-card],a[data-folder-card],a[data-doc],a[data-linkdoc]");
- if(!anchor||!primaryClick(event))return;
- event.preventDefault();
- if(anchor.dataset.sectionCard)listView(anchor.dataset.sectionCard);
- else if(anchor.dataset.folderCard){const path=anchor.dataset.folderCard;listView(path.split("/")[0],path);}
- else openDoc(Number(anchor.dataset.doc??anchor.dataset.linkdoc));
- focusContent();
+ if(event.target.closest(".sidebar a.nav-item")&&primaryClick(event))toggleNav(false);
 });
 
 
